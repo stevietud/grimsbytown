@@ -313,7 +313,7 @@
     <!-- Masthead: club badge + site name -->
     <header class="masthead">
       <div class="wrap">
-        <span class="badge-tile" style="background:#fff"><svg viewBox="0 0 64 64" role="img" aria-label="Black and white striped shield"><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="#111"/><path d="M17 9h6v47l-6-4zM29 6h6v54h-6zM41 9h6v43l-6 4z" fill="#fff"/><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="none" stroke="#d0021b" stroke-width="2.5"/></svg></span>
+        <span class="badge-tile" style="background:#fff" data-gtfc-crest data-alt="Grimsby Town crest"><svg viewBox="0 0 64 64" role="img" aria-label="Black and white striped shield"><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="#111"/><path d="M17 9h6v47l-6-4zM29 6h6v54h-6zM41 9h6v43l-6 4z" fill="#fff"/><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="none" stroke="#d0021b" stroke-width="2.5"/></svg></span>
         <div>
           <p class="site-name">Grimsby Town News</p>
           <p class="site-sub">Up the Mariners · Blundell Park</p>
@@ -1467,6 +1467,44 @@
       setInterval(tickCountdown, 1000);
       refresh(false);
       scheduleAutoRefresh();
+
+      /* ---------- Grimsby Town crest ----------
+         Pulled at load time from TheSportsDB's team record and cached in the
+         browser; the drawn striped shield stays in place if it can't be fetched. */
+      (function () {
+        var KEY = "gtfcCrestUrl";
+        var slots = document.querySelectorAll("[data-gtfc-crest]");
+        if (!slots.length) return;
+        function show(url) {
+          var probe = new Image();
+          probe.onload = function () {
+            for (var i = 0; i < slots.length; i++) {
+              var s = slots[i];
+              if (s.getAttribute("data-done")) continue;
+              var img = new Image();
+              img.src = url; img.alt = s.getAttribute("data-alt") || "";
+              img.className = s.getAttribute("data-class") || "";
+              img.width = 160; img.height = 160;
+              img.decoding = "async";
+              s.setAttribute("data-done", "1");
+              if (s.tagName.toLowerCase() === "svg") { s.parentNode.replaceChild(img, s); }
+              else { s.innerHTML = ""; s.appendChild(img); }
+            }
+          };
+          probe.src = url;
+        }
+        var cached = null;
+        try { cached = localStorage.getItem(KEY); } catch (e) {}
+        if (cached) show(cached);
+        fetchJSON(TSDB + "searchteams.php?t=Grimsby_Town").then(function (j) {
+          var t = (j.teams || []).filter(function (x) { return /grimsby/i.test(x.strTeam || ""); })[0];
+          var url = t && (t.strBadge || t.strTeamBadge);
+          if (!url) return;
+          url = url.replace(/^http:/, "https:");
+          try { localStorage.setItem(KEY, url); } catch (e) {}
+          if (url !== cached) show(url);
+        }).catch(function () {});
+      })();
     </script>
   </body>
 </html>
