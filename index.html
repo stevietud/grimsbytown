@@ -1,0 +1,1472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z' fill='%23111'/%3E%3Cpath d='M17 9h6v47l-6-4zM29 6h6v54h-6zM41 9h6v43l-6 4z' fill='%23fff'/%3E%3C/svg%3E" />
+    <title>Grimsby Town News (Live) — The Mariners</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f6f4;
+        --surface: #ffffff;
+        --surface-alt: #ececea;
+        --text: #141414;
+        --dim: #66666b;
+        --border: #dedede;
+        --accent: #d0021b;
+        --accent-deep: #9a0014;
+        --ink: #111111;
+        --on-accent: #ffffff;
+        --gold: #b8860b;
+        --gold-bright: #f0b323;
+        --live: #047857;
+        --radius: 12px;
+        --font-display: "Archivo", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0b0c;
+          --surface: #161618;
+          --surface-alt: #222226;
+          --text: #f3f3f3;
+          --dim: #a3a3a8;
+          --border: #2e2e33;
+          --accent: #e5323f;
+          --accent-deep: #d0021b;
+          --gold: #f0b323;
+          --gold-bright: #f0b323;
+          --live: #34d399;
+        }
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: inherit; }
+      img { display: block; }
+      .display { font-family: var(--font-display); }
+      .wrap { margin: 0 auto; width: 100%; max-width: 64rem; padding-left: 1rem; padding-right: 1rem; }
+
+      /* ---------- masthead ---------- */
+      .masthead { background: #111; border-bottom: 4px solid var(--accent); position: relative; margin-bottom: 4px; }
+      .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: repeating-linear-gradient(90deg, #111 0 18px, #fff 18px 36px); }
+      .masthead .wrap { display: flex; align-items: center; gap: .875rem; padding-top: .75rem; padding-bottom: .75rem; }
+      .masthead .badge-tile { flex-shrink: 0; background: #fff; border-radius: .75rem; padding: .375rem; line-height: 0; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+      .masthead .badge-tile img { height: 3.25rem; width: 3.25rem; object-fit: contain; }
+      @media (min-width: 640px) { .masthead .badge-tile img { height: 3.75rem; width: 3.75rem; } }
+      .masthead .site-name { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.1; font-weight: 900; color: #fff; margin: 0; letter-spacing: .01em; }
+      @media (min-width: 640px) { .masthead .site-name { font-size: 1.625rem; } }
+      .masthead .site-sub { margin: .25rem 0 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #ff6b76; }
+      .masthead .badge-tile svg { display: block; height: 3.25rem; width: 3.25rem; }
+      @media (min-width: 640px) { .masthead .badge-tile svg { height: 3.75rem; width: 3.75rem; } }
+
+      /* ---------- hero ---------- */
+      .hero { position: relative; overflow: hidden; background: #0d0d0d; }
+      .hero-art { height: 18rem; width: 100%; background:
+        radial-gradient(120% 90% at 85% 10%, rgba(208,2,27,.45), transparent 55%),
+        repeating-linear-gradient(100deg, #151515 0 44px, #e9e9e9 44px 88px); }
+      @media (min-width: 640px) { .hero-art { height: 20rem; } }
+      @media (min-width: 1024px) { .hero-art { height: 24rem; } }
+      .hero-sea { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; opacity: .5; }
+      .hero img { height: 18rem; width: 100%; object-fit: cover; }
+      @media (min-width: 640px) { .hero img { height: 20rem; } }
+      @media (min-width: 1024px) { .hero img { height: 24rem; } }
+      .hero-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.35) 55%, rgba(0,0,0,.10)); }
+      .hero-content { position: absolute; inset-inline: 0; bottom: 0; }
+      .hero-content .wrap { padding-bottom: 1.25rem; }
+      .hero-comp { display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-bright); margin: 0; }
+      .hero h1 { margin: .375rem 0 0; font-family: var(--font-display); font-size: 1.875rem; line-height: 1.15; font-weight: 800; color: #fff; }
+      @media (min-width: 640px) { .hero h1 { font-size: 2.25rem; } }
+      .hero-meta { margin: .5rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.9); }
+      .hero-meta span { display: inline-flex; align-items: center; gap: .375rem; }
+      .live-chip { display: inline-flex; align-items: center; gap: .375rem; border-radius: 999px; background: var(--accent); color: #fff; padding: .25rem .625rem; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .live-chip .pulse { height: .5rem; width: .5rem; border-radius: 999px; background: #fff; animation: pulse 1.6s ease-in-out infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { .live-chip .pulse { animation: none; } }
+      .hero-score { margin-top: .625rem; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: #fff; }
+      .countdown { margin-top: .75rem; }
+      .countdown p { display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.75); margin: 0; }
+      .countdown .units { margin-top: .375rem; display: flex; gap: .375rem; }
+      .countdown .unit { min-width: 3.5rem; border-radius: .5rem; background: rgba(255,255,255,.10); padding: .375rem .5rem; text-align: center; }
+      .countdown .unit b { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+      .countdown .unit i { display: block; margin-top: .25rem; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
+      /* ---------- live toolbar ---------- */
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding-top: 1rem; }
+      .feed-status { display: inline-flex; align-items: center; gap: .5rem; font-size: .8125rem; font-weight: 600; margin: 0; }
+      .feed-status .dot { height: .625rem; width: .625rem; border-radius: 999px; background: var(--live); flex-shrink: 0; animation: pulse 2.4s ease-in-out infinite; }
+      .feed-status.stale .dot { background: var(--gold-bright); animation: none; }
+      .feed-status.error .dot { background: var(--accent); animation: none; }
+      @media (prefers-reduced-motion: reduce) { .feed-status .dot { animation: none; } }
+      .feed-status .when { font-weight: 500; color: var(--dim); }
+      .toolbar .spacer { flex: 1 1 auto; }
+      .btn-refresh { border: 0; cursor: pointer; border-radius: 999px; padding: .4375rem 1rem; font-size: .875rem; font-weight: 700; font-family: inherit; background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; gap: .4375rem; min-height: 2.5rem; }
+      .btn-refresh:hover { background: var(--accent-deep); }
+      .btn-refresh svg { flex-shrink: 0; }
+      .btn-refresh.loading svg { animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .btn-refresh.loading svg { animation: none; } }
+      .auto-wrap { display: inline-flex; align-items: center; gap: .375rem; font-size: .8125rem; font-weight: 600; color: var(--dim); }
+      .auto-wrap select { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: .375rem .625rem; min-height: 2.5rem; cursor: pointer; }
+      .feed-note { font-size: .75rem; color: var(--dim); margin: .375rem 0 0; }
+      .feed-note b { color: var(--gold); font-weight: 700; }
+
+      /* ---------- fixtures band ---------- */
+      .band { border-bottom: 1px solid var(--border); background: var(--surface); }
+      .band .wrap { display: grid; gap: 1.25rem; padding-top: 1rem; padding-bottom: 1rem; }
+      @media (min-width: 640px) { .band .wrap { grid-template-columns: 1fr 1fr; } }
+      .band h2, .mini-label { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 0; }
+      .band ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .375rem; }
+      .band li { display: flex; align-items: center; gap: .625rem; font-size: .875rem; }
+      .outcome { display: flex; height: 1.5rem; width: 1.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: .375rem; font-family: var(--font-display); font-size: .75rem; font-weight: 800; color: #fff; }
+      .outcome.W { background: #047857; } .outcome.D { background: #737373; } .outcome.L { background: var(--accent); }
+      .band .match { font-weight: 500; }
+      .band .comp { font-size: .75rem; color: var(--dim); }
+      .band .fdate { flex-shrink: 0; font-family: var(--font-display); font-size: .75rem; font-weight: 700; color: var(--accent); }
+      .band .none { font-size: .875rem; color: var(--dim); margin: .5rem 0 0; }
+      .band li.result { align-items: flex-start; }
+      .result-main { flex: 1 1 auto; min-width: 0; display: grid; gap: .25rem; }
+      .result-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .625rem; }
+      .result-links { display: flex; flex-wrap: wrap; gap: .375rem; }
+      .result-links a { display: inline-flex; align-items: center; gap: .3125rem; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); padding: .1875rem .625rem; font-size: .75rem; font-weight: 700; text-decoration: none; color: var(--accent); min-height: 1.75rem; }
+      .result-links a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+      .result-links a svg { flex-shrink: 0; }
+      .band .hint { font-size: .75rem; color: var(--dim); margin: .5rem 0 0; }
+
+      /* ---------- build-up ticker ---------- */
+      .ticker { display: flex; align-items: stretch; background: #111; color: #fff; border-bottom: 3px solid var(--gold-bright); overflow: hidden; }
+      .ticker-label { flex-shrink: 0; display: flex; align-items: center; gap: .5rem; background: var(--accent); padding: .625rem .875rem; font-family: var(--font-display); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; z-index: 1; }
+      .ticker-label .pulse { height: .5rem; width: .5rem; border-radius: 999px; background: var(--gold-bright); animation: pulse 1.6s ease-in-out infinite; flex-shrink: 0; }
+      @media (prefers-reduced-motion: reduce) { .ticker-label .pulse { animation: none; } }
+      .ticker-label .vs { display: none; font-weight: 600; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.85); }
+      @media (min-width: 640px) { .ticker-label .vs { display: inline; } }
+      .ticker-viewport { flex: 1 1 auto; overflow: hidden; display: flex; align-items: center; min-width: 0; }
+      .ticker-track { display: flex; align-items: center; width: max-content; will-change: transform; animation: ticker-scroll 60s linear infinite; }
+      .ticker:hover .ticker-track, .ticker:focus-within .ticker-track, .ticker.paused .ticker-track { animation-play-state: paused; }
+      @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .ticker-set { display: flex; align-items: center; }
+      .ticker-item { display: inline-flex; align-items: center; gap: .5rem; padding: .625rem 0; font-size: .8125rem; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,.92); }
+      .ticker-item .tag { font-family: var(--font-display); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-bright); border: 1px solid rgba(240,179,35,.5); border-radius: 999px; padding: .125rem .5rem; }
+      .ticker-item a { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.5); }
+      .ticker-item a:hover { color: var(--gold-bright); }
+      .ticker-sep { margin: 0 1.25rem; color: var(--gold-bright); font-size: .625rem; }
+      .ticker-btn { flex-shrink: 0; border: 0; background: transparent; color: rgba(255,255,255,.8); cursor: pointer; padding: 0 .75rem; display: flex; align-items: center; min-height: 2.25rem; }
+      .ticker-btn:hover { color: #fff; }
+      @media (prefers-reduced-motion: reduce) {
+        .ticker-track { animation: none; }
+        .ticker-viewport { overflow-x: auto; }
+      }
+
+      /* ---------- season stats ---------- */
+      .season { padding-top: 1.5rem; }
+      .season h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin: 0; }
+      .season .sub { margin: .25rem 0 0; font-size: .875rem; color: var(--dim); }
+      .totals { margin-top: 1rem; border-radius: var(--radius); background: var(--accent); padding: 1rem; color: #fff; }
+      .totals .tlabel { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-bright); margin: 0; }
+      .totals .grid { margin-top: .75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+      @media (min-width: 640px) { .totals .grid { grid-template-columns: repeat(8, 1fr); } }
+      .totals .cell { text-align: center; }
+      .totals .cell b { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .totals .cell i { display: block; margin-top: .25rem; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+      .totals .winrate { margin: .75rem 0 0; font-size: .75rem; font-weight: 500; color: rgba(255,255,255,.8); }
+      .comp-grid { margin-top: 1rem; display: grid; gap: 1rem; }
+      @media (min-width: 640px) { .comp-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .comp-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .comp-card { border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); padding: 1rem; }
+      .comp-card header { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+      .comp-card h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 800; margin: 0; }
+      .comp-card .pos { flex-shrink: 0; font-size: .75rem; font-weight: 700; color: var(--accent); margin: 0; }
+      .stat-row { margin-top: .75rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+      .stat-row.divided { border-top: 1px solid var(--border); padding-top: .75rem; }
+      .stat-cell { text-align: center; }
+      .stat-cell b { display: block; font-family: var(--font-display); font-size: 1.125rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .stat-cell i { display: block; margin-top: .25rem; font-style: normal; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+      .comp-extra { margin-top: .75rem; border-top: 1px solid var(--border); padding-top: .75rem; display: grid; gap: .375rem; font-size: .75rem; color: var(--dim); }
+      .comp-extra p { margin: 0; }
+      .comp-extra .k { font-weight: 600; color: var(--text); }
+      .form-badges { display: inline-flex; align-items: center; gap: .25rem; vertical-align: middle; }
+      .form-badges .fb { display: flex; height: 1.25rem; width: 1.25rem; align-items: center; justify-content: center; border-radius: .25rem; font-family: var(--font-display); font-size: 10px; font-weight: 800; color: #fff; }
+      .fb.W { background: #047857; } .fb.D { background: #737373; } .fb.L { background: var(--accent); }
+
+      /* ---------- controls ---------- */
+      .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding-top: 1.25rem; }
+      .tabs { display: flex; flex-wrap: wrap; gap: .375rem; }
+      .pill { border: 0; cursor: pointer; border-radius: 999px; padding: .375rem .875rem; font-size: .875rem; font-weight: 600; font-family: inherit; background: var(--surface-alt); color: var(--text); display: inline-flex; align-items: center; gap: .375rem; text-decoration: none; min-height: 2.5rem; }
+      .pill:hover { background: var(--border); }
+      .pill.active { background: var(--accent); color: var(--on-accent); }
+      .pill.outline { border: 1px solid var(--border); background: var(--surface); }
+      .pill.outline:hover { background: var(--surface-alt); }
+      .pill.dark { background: var(--text); color: var(--bg); }
+      .updated { margin-left: auto; font-size: .75rem; color: var(--dim); }
+
+      /* ---------- league table ---------- */
+      .table-card { margin-top: 1.25rem; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+      .table-card h2 { padding: .875rem 1rem 0; font-family: var(--font-display); font-size: 1rem; font-weight: 800; margin: 0; }
+      .table-card .feed-note { padding: 0 1rem; }
+      table.league { width: 100%; border-collapse: collapse; font-size: .875rem; margin-top: .25rem; }
+      table.league th { text-align: left; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--dim); font-weight: 600; padding: .5rem .25rem; }
+      table.league th:first-child { padding-left: 1rem; }
+      table.league th:last-child { padding-right: 1rem; }
+      table.league th.num, table.league td.num { text-align: right; font-variant-numeric: tabular-nums; }
+      table.league td { padding: .375rem .25rem; border-top: 1px solid var(--border); }
+      table.league td:first-child { padding-left: 1rem; }
+      table.league td:last-child { padding-right: 1rem; }
+      table.league tr.gtfc { background: color-mix(in srgb, var(--accent) 10%, transparent); font-weight: 600; }
+      .zone { display: inline-block; height: 1rem; width: .25rem; border-radius: 999px; vertical-align: -3px; margin-right: .5rem; }
+      .zone.ucl { background: #059669; } .zone.po { background: #d4a017; } .zone.rel { background: var(--accent); }
+      @media (max-width: 639px) { .hide-sm { display: none; } }
+
+      /* ---------- headlines ---------- */
+      .top-story { margin-top: 1.25rem; border-radius: var(--radius); background: var(--accent); padding: 1.25rem; color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+      .top-story .kicker { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-bright); margin: 0; }
+      .top-story a { text-decoration: none; display: block; margin-top: .5rem; }
+      .top-story h2 { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; font-weight: 800; margin: 0; }
+      .top-story .snippet { margin: .5rem 0 0; font-size: .875rem; line-height: 1.6; color: rgba(255,255,255,.85); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .source-line { display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .5rem; font-size: .75rem; color: var(--dim); margin: 0; }
+      .source-line.light { color: rgba(255,255,255,.75); }
+      .source-line .src { display: inline-flex; align-items: center; gap: .375rem; font-weight: 600; }
+      .source-line .dot { display: inline-block; height: .375rem; width: .375rem; border-radius: 999px; background: var(--gold-bright); }
+      .source-line .top-src { font-weight: 500; color: var(--gold); }
+      .top-story .source-line { margin-top: .75rem; }
+      ul.headlines { list-style: none; margin: 0; padding: 0; }
+      ul.headlines li { padding: .875rem 0; border-bottom: 1px solid var(--border); }
+      ul.headlines li:last-child { border-bottom: 0; }
+      ul.headlines a { text-decoration: none; display: block; }
+      ul.headlines .ttl { display: block; font-size: 1rem; line-height: 1.35; font-weight: 600; }
+      ul.headlines a:hover .ttl { color: var(--accent); }
+      ul.headlines .source-line { margin-top: .25rem; }
+      .empty-note { padding: 3rem 0; text-align: center; font-size: .875rem; color: var(--dim); }
+      .skeleton { padding: 2rem 0; text-align: center; font-size: .875rem; color: var(--dim); }
+
+      /* ---------- insiders ---------- */
+      .section { margin-top: 2.5rem; }
+      .section > h2 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; margin: 0; }
+      .section > .sub { margin: .25rem 0 0; font-size: .875rem; color: var(--dim); }
+      .insider-grid { margin-top: 1rem; display: grid; gap: 1rem; }
+      @media (min-width: 1024px) { .insider-grid { grid-template-columns: 1fr 1fr 1fr; } }
+      .insider-card { border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); padding: 1rem; }
+      .insider-card header { display: flex; align-items: center; gap: .75rem; }
+      .avatar { display: flex; height: 2.5rem; width: 2.5rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent); font-family: var(--font-display); font-size: .875rem; font-weight: 800; color: var(--on-accent); }
+      .insider-card h3 { font-size: .875rem; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .insider-card .who { font-size: .75rem; color: var(--dim); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .insider-card .who a { font-weight: 600; color: var(--accent); text-decoration: none; }
+      .live-card { margin-top: .75rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-radius: .5rem; background: var(--surface-alt); padding: .75rem .875rem; text-decoration: none; }
+      .live-card .t { display: block; font-size: .875rem; font-weight: 700; }
+      .live-card .d { display: block; margin-top: .125rem; font-size: .75rem; color: var(--dim); }
+      .live-card svg { flex-shrink: 0; color: var(--accent); }
+      .insider-card h4 { margin: 1rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+      .insider-card ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .75rem; }
+      .insider-card ul a { text-decoration: none; display: block; }
+      .insider-card ul .ttl { display: block; font-size: .875rem; line-height: 1.35; font-weight: 600; }
+      .insider-card ul a:hover .ttl { color: var(--accent); }
+      .insider-card ul .meta { display: block; margin-top: .125rem; font-size: .75rem; color: var(--dim); }
+      .insider-card .none { margin: .5rem 0 0; font-size: .875rem; color: var(--dim); }
+
+      /* ---------- squads ---------- */
+      #squads { scroll-margin-top: 1rem; }
+      .squad-card { margin-top: 1rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); padding: 1rem; }
+      @media (min-width: 640px) { .squad-card { padding: 1.25rem; } }
+      .squad-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+      .squad-head h3 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; margin: 0; }
+      .squad-head .mgr { font-size: .875rem; color: var(--dim); margin: 0; }
+      .squad-head .mgr b { font-weight: 600; color: var(--text); }
+      .squad-meta { margin: .375rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .125rem .75rem; font-size: .75rem; color: var(--dim); }
+      .squad-blurb { margin: .5rem 0 0; font-size: .875rem; line-height: 1.6; color: var(--dim); }
+      .pos-group { margin-top: 1.25rem; }
+      .pos-group h4 { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin: 0; }
+      .pos-group ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .5rem; }
+      @media (min-width: 640px) { .pos-group ul { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1024px) { .pos-group ul { grid-template-columns: 1fr 1fr 1fr; } }
+      .player { display: flex; align-items: center; gap: .75rem; border-radius: .5rem; background: var(--surface-alt); padding: .625rem .75rem; }
+      .player .num { width: 2rem; flex-shrink: 0; text-align: center; font-family: var(--font-display); font-size: 1.125rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+      .player .ini { display: flex; height: 2rem; width: 2rem; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent); font-family: var(--font-display); font-size: 11px; font-weight: 800; color: var(--on-accent); }
+      .player .nm { display: block; font-size: .875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .player .ps { display: block; font-size: .75rem; color: var(--dim); }
+      .squad-note { margin: 1.25rem 0 0; font-size: .75rem; color: var(--dim); }
+      .squad-note a { font-weight: 600; color: var(--accent); text-decoration: none; }
+
+      .secnav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+      .secnav .wrap { display: flex; gap: .375rem; overflow-x: auto; scrollbar-width: none; padding-top: .5rem; padding-bottom: .5rem; }
+      .secnav .wrap::-webkit-scrollbar { display: none; }
+      .secnav a { flex-shrink: 0; text-decoration: none; font-size: .8125rem; font-weight: 700; padding: .375rem .75rem; border-radius: 999px; background: var(--surface-alt); color: var(--text); min-height: 2.25rem; display: inline-flex; align-items: center; }
+      .secnav a:hover { background: var(--accent); color: var(--on-accent); }
+      [id] { scroll-margin-top: 3.75rem; }
+      footer.site { margin-top: 2.5rem; border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; }
+      footer.site p { font-size: .75rem; line-height: 1.6; color: var(--dim); margin: 0; }
+      footer.site p + p { margin-top: .5rem; }
+    </style>
+  </head>
+  <body>
+    <!-- Masthead: club badge + site name -->
+    <header class="masthead">
+      <div class="wrap">
+        <span class="badge-tile" style="background:#fff"><svg viewBox="0 0 64 64" role="img" aria-label="Black and white striped shield"><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="#111"/><path d="M17 9h6v47l-6-4zM29 6h6v54h-6zM41 9h6v43l-6 4z" fill="#fff"/><path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="none" stroke="#d0021b" stroke-width="2.5"/></svg></span>
+        <div>
+          <p class="site-name">Grimsby Town News</p>
+          <p class="site-sub">Up the Mariners · Blundell Park</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="secnav" aria-label="Sections">
+      <div class="wrap">
+        <a href="#next">Next match</a><a href="#fixtures">Results &amp; fixtures</a><a href="#season">Season</a><a href="#table">Table</a><a href="#news">News</a><a href="#media">Media</a><a href="#squads">Squad</a>
+      </div>
+    </nav>
+
+    <!-- Hero: next match + countdown (filled in live) -->
+    <section class="hero" id="next" aria-label="Next match">
+      <div class="hero-art" aria-hidden="true"></div>
+      <svg class="hero-sea" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c100-30 200 30 300 0s200-30 300 0 200 30 300 0 200-30 300 0v60H0z" fill="#0d0d0d"/></svg>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="wrap">
+          <p class="hero-comp">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span id="heroComp">Next match</span>
+            <span class="live-chip" id="liveChip" hidden><span class="pulse" aria-hidden="true"></span>Live now</span>
+          </p>
+          <h1 id="heroTitle">Chesterfield v Grimsby Town</h1>
+          <p class="hero-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+              <span id="kickoffLabel">Today · 3:00pm</span>
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="heroVenue">SMH Group Stadium, Chesterfield</span>
+            </span>
+          </p>
+          <p class="hero-score" id="heroScore" hidden></p>
+          <div class="countdown" id="countdown" hidden>
+            <p>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+              Kick-off in
+            </p>
+            <div class="units" role="timer" aria-label="Countdown to kick-off" id="countdownUnits"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next-match build-up ticker -->
+    <section class="ticker" id="ticker" aria-label="Build-up to the next match">
+      <div class="ticker-label">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Build-up</span>
+        <span class="vs" id="tickerVs"></span>
+      </div>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack"></div>
+      </div>
+      <button type="button" class="ticker-btn" id="tickerBtn" aria-pressed="false" aria-label="Pause the build-up ticker">
+        <svg id="tickerBtnIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="4.5" height="16" rx="1"/><rect x="14.5" y="4" width="4.5" height="16" rx="1"/></svg>
+      </button>
+    </section>
+
+    <!-- Recent results / coming up -->
+    <section class="band" id="fixtures" aria-label="Recent results and upcoming fixtures">
+      <div class="wrap">
+        <div>
+          <h2>Recent results</h2>
+          <ul id="resultsList"></ul>
+          <p class="hint">Tap <b>Report</b> for the match report or <b>Stats</b> for the match statistics, or <b>Highlights</b> to find the goals on YouTube.</p>
+        </div>
+        <div>
+          <h2>Coming up</h2>
+          <ul id="fixturesList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <!-- Live toolbar -->
+      <div class="toolbar">
+        <p class="feed-status" id="feedStatus" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="feedStatusText">Connecting to the live feeds…</span>
+          <span class="when" id="feedUpdated"></span>
+        </p>
+        <span class="spacer"></span>
+        <label class="auto-wrap" for="autoRefreshSel">Auto-refresh
+          <select id="autoRefreshSel" aria-label="Automatic refresh interval">
+            <option value="0">Off</option>
+            <option value="60">Every 1 min</option>
+            <option value="300" selected>Every 5 min</option>
+            <option value="900">Every 15 min</option>
+          </select>
+        </label>
+        <button type="button" class="btn-refresh" id="refreshBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          Refresh
+        </button>
+      </div>
+
+      <!-- Season so far -->
+      <section class="season" id="season" aria-label="Season performance by competition">
+        <h2 class="display">Season so far</h2>
+        <p class="sub">The Mariners' record this season, split by competition — worked out from the live results feed each refresh.</p>
+        <div class="totals">
+          <p class="tlabel">All competitions</p>
+          <div class="grid" id="totalsGrid"></div>
+          <p class="winrate" id="winRate"></p>
+        </div>
+        <div class="comp-grid" id="compGrid"></div>
+        <p class="feed-note" id="seasonNote"></p>
+      </section>
+
+      <!-- News controls -->
+      <div class="controls">
+        <nav class="tabs" aria-label="News sections" id="tabs"></nav>
+        <button type="button" class="pill outline" id="clubOnlyBtn" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+          Club only
+        </button>
+        <a class="pill outline" href="#squads">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Squads
+        </a>
+        <p class="updated" id="newsUpdated"></p>
+      </div>
+
+      <!-- League table -->
+      <section class="table-card" id="table" aria-label="League Two table">
+        <h2>Sky Bet League Two table</h2>
+        <p class="feed-note" id="tableNote"></p>
+        <table class="league">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Team</th>
+              <th scope="col" class="num">P</th>
+              <th scope="col" class="num hide-sm">W</th>
+              <th scope="col" class="num hide-sm">D</th>
+              <th scope="col" class="num hide-sm">L</th>
+              <th scope="col" class="num">GD</th>
+              <th scope="col" class="num">Pts</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <p class="feed-note" style="padding:.5rem 1rem .875rem"><span class="zone ucl"></span>Automatic promotion &nbsp; <span class="zone po"></span>Play-offs &nbsp; <span class="zone rel"></span>Relegation</p>
+      </section>
+
+      <!-- Headlines -->
+      <div id="news"></div><div id="newsArea"><p class="skeleton">Loading the latest headlines…</p></div>
+
+      <!-- Transfer insiders -->
+      <section class="section" id="media" aria-label="Mariners media">
+        <h2 class="display">Mariners media</h2>
+        <p class="sub">Where Town news breaks first — the club, the local paper, the BBC and the fanzine. Any matching headlines from the live feed show underneath.</p>
+        <div class="insider-grid" id="insiderGrid"></div>
+      </section>
+
+      <!-- Team profiles -->
+      <section class="section" id="squads" aria-label="Team profiles">
+        <h2 class="display">Team profiles</h2>
+        <p class="sub">The Mariners' first-team squad. The list refreshes live from the sports data feed; the club's own list from 12 Dec 2026 is the back-up.</p>
+        <div class="tabs" role="tablist" aria-label="Choose a squad" id="squadTabs" style="margin-top:1rem" hidden></div>
+        <div class="squad-card" id="squadCard"></div>
+      </section>
+
+      <footer class="site">
+        <p>Headlines via ESPN's live football news feeds (League Two, the FA Cup and the EFL Cup), filtered to Grimsby Town — every headline links to the original story. Fixtures, results and season stats via ESPN's match feeds, the next-match slot via TheSportsDB, and the League Two table via ESPN's standings feed with TheSportsDB as back-up. First-team squad via TheSportsDB, with the club's own squad list as back-up. The saved copy (fixtures, table, squad and the club's own headlines from gtfc.co.uk) was gathered on 12 Dec 2026. An unofficial fan page — not connected to Grimsby Town Football Club.</p>
+        <p>If a feed can't be reached, the page keeps the last copy it gathered and labels it with its date rather than going blank. Live data needs an internet connection and a modern browser; the feeds are free public ones, so an occasional story or fixture can lag the very latest news.</p>
+      </footer>
+    </main>
+    <script>
+      "use strict";
+
+      /* ================================================================
+         Grimsby Town News — LIVE edition
+         Everything on this page is fetched in the browser at open and
+         on every refresh:
+           headlines  -> ESPN news feeds (League Two, FA Cup and
+                         EFL Cup, filtered to Grimsby Town)
+           fixtures & results -> ESPN team schedules, all competitions
+           next match -> TheSportsDB (with ESPN as back-up)
+           table      -> ESPN standings (TheSportsDB as back-up)
+           first team -> TheSportsDB squad list
+         FALLBACK below is the page's saved copy from Sat 12 Dec 2026,
+         midday. It is only shown, clearly labelled, when a live feed
+         cannot be reached, so the page never renders blank.
+         ================================================================ */
+      var FALLBACK = {"NEXT_MATCH_ISO": "2026-12-12T15:00:00.000Z", "RESULTS": [{"home": "Grimsby Town", "away": "Oldham Athletic", "score": "3-2", "competition": "FA Cup", "outcome": "W"}, {"home": "Grimsby Town", "away": "Colchester United", "score": "2-1", "competition": "League Two", "outcome": "W"}, {"home": "Crewe Alexandra", "away": "Grimsby Town", "score": "2-3", "competition": "League Two", "outcome": "W"}, {"home": "Grimsby Town", "away": "Rotherham United", "score": "0-0", "competition": "League Two", "outcome": "D"}, {"home": "Swindon Town", "away": "Grimsby Town", "score": "1-4", "competition": "League Two", "outcome": "W"}], "FIXTURES": [{"home": "Grimsby Town", "away": "Barnet", "competition": "League Two", "startsAt": "2026-12-19T15:00:00.000Z"}, {"home": "Salford City", "away": "Grimsby Town", "competition": "League Two", "startsAt": "2026-12-26T15:00:00.000Z"}, {"home": "Grimsby Town", "away": "Oldham Athletic", "competition": "League Two", "startsAt": "2026-12-29T19:45:00.000Z"}, {"home": "Grimsby Town", "away": "Tranmere Rovers", "competition": "League Two", "startsAt": "2027-01-01T15:00:00.000Z"}], "STANDINGS": [{"position": 1, "team": "Barnet", "played": 17, "won": 9, "drawn": 6, "lost": 2, "goalDifference": 13, "points": 33}, {"position": 2, "team": "Salford City", "played": 18, "won": 10, "drawn": 3, "lost": 5, "goalDifference": 8, "points": 33}, {"position": 3, "team": "Chesterfield", "played": 18, "won": 9, "drawn": 4, "lost": 5, "goalDifference": 11, "points": 31}, {"position": 4, "team": "Grimsby Town", "played": 18, "won": 8, "drawn": 6, "lost": 4, "goalDifference": 11, "points": 30}, {"position": 5, "team": "Tranmere Rovers", "played": 18, "won": 7, "drawn": 7, "lost": 4, "goalDifference": 5, "points": 28}, {"position": 6, "team": "Walsall", "played": 17, "won": 6, "drawn": 9, "lost": 2, "goalDifference": 10, "points": 27}, {"position": 7, "team": "York City", "played": 18, "won": 7, "drawn": 6, "lost": 5, "goalDifference": 6, "points": 27}, {"position": 8, "team": "Gillingham", "played": 18, "won": 7, "drawn": 6, "lost": 5, "goalDifference": 1, "points": 27}, {"position": 9, "team": "Crewe Alexandra", "played": 18, "won": 6, "drawn": 9, "lost": 3, "goalDifference": 1, "points": 27}, {"position": 10, "team": "Port Vale", "played": 17, "won": 7, "drawn": 4, "lost": 6, "goalDifference": 1, "points": 25}, {"position": 11, "team": "Exeter City", "played": 18, "won": 6, "drawn": 6, "lost": 6, "goalDifference": 2, "points": 24}, {"position": 12, "team": "Fleetwood Town", "played": 18, "won": 6, "drawn": 6, "lost": 6, "goalDifference": 1, "points": 24}, {"position": 13, "team": "Cheltenham Town", "played": 18, "won": 7, "drawn": 3, "lost": 8, "goalDifference": -5, "points": 24}, {"position": 14, "team": "Newport County", "played": 18, "won": 5, "drawn": 8, "lost": 5, "goalDifference": 4, "points": 23}, {"position": 15, "team": "Accrington Stanley", "played": 18, "won": 4, "drawn": 9, "lost": 5, "goalDifference": 2, "points": 21}, {"position": 16, "team": "Rochdale", "played": 18, "won": 6, "drawn": 3, "lost": 9, "goalDifference": -9, "points": 21}, {"position": 17, "team": "Shrewsbury Town", "played": 18, "won": 6, "drawn": 3, "lost": 9, "goalDifference": -12, "points": 21}, {"position": 18, "team": "Bristol Rovers", "played": 18, "won": 6, "drawn": 2, "lost": 10, "goalDifference": -7, "points": 20}, {"position": 19, "team": "Northampton Town", "played": 18, "won": 4, "drawn": 7, "lost": 7, "goalDifference": -4, "points": 19}, {"position": 20, "team": "Swindon Town", "played": 18, "won": 5, "drawn": 4, "lost": 9, "goalDifference": -10, "points": 19}, {"position": 21, "team": "Colchester United", "played": 17, "won": 4, "drawn": 6, "lost": 7, "goalDifference": -6, "points": 18}, {"position": 22, "team": "Crawley Town", "played": 17, "won": 4, "drawn": 5, "lost": 8, "goalDifference": -8, "points": 17}, {"position": 23, "team": "Oldham Athletic", "played": 18, "won": 4, "drawn": 5, "lost": 9, "goalDifference": -10, "points": 17}, {"position": 24, "team": "Rotherham United", "played": 17, "won": 3, "drawn": 7, "lost": 7, "goalDifference": -5, "points": 16}], "COMP_STATS": [{"label": "League Two", "played": 18, "won": 8, "drawn": 6, "lost": 4, "goalsFor": 33, "goalsAgainst": 22, "cleanSheets": 5, "form": "WDDDDWWLLLLDWWWDWW", "homePlayed": 9, "homeWon": 5, "homeDrawn": 2, "homeLost": 2, "awayPlayed": 9, "awayWon": 3, "awayDrawn": 4, "awayLost": 2, "points": 30, "position": 4, "note": null, "goalDifference": 11}, {"label": "FA Cup", "played": 2, "won": 1, "drawn": 1, "lost": 0, "goalsFor": 6, "goalsAgainst": 5, "cleanSheets": 0, "form": "DW", "homePlayed": 1, "homeWon": 1, "homeDrawn": 0, "homeLost": 0, "awayPlayed": 1, "awayWon": 0, "awayDrawn": 1, "awayLost": 0, "points": null, "position": null, "note": "Into the third round — Reading next", "goalDifference": 1}, {"label": "EFL Trophy", "played": 3, "won": 0, "drawn": 1, "lost": 2, "goalsFor": 1, "goalsAgainst": 5, "cleanSheets": 1, "form": "LDL", "homePlayed": 2, "homeWon": 0, "homeDrawn": 1, "homeLost": 1, "awayPlayed": 1, "awayWon": 0, "awayDrawn": 0, "awayLost": 1, "points": null, "position": null, "note": "Group stage", "goalDifference": -4}], "ARTICLES": [{"category": "latest", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "2 days ago", "title": "Iwan Morgan Named Sky Bet League Two Player of the Month", "url": "https://gtfc.co.uk/iwan-morgan-named-sky-bet-league-two-player-of-the-month/", "snippet": null}, {"category": "match", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "1 day ago", "title": "Match Preview: Chesterfield (A)", "url": "https://gtfc.co.uk/category/club-news/", "snippet": null}, {"category": "team-news", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "3 days ago", "title": "Every word: David Artell's post-Oldham presser", "url": "https://gtfc.co.uk/every-word-david-artells-post-oldham-presser/", "snippet": null}, {"category": "latest", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "5 days ago", "title": "Mariners drawn against Reading in the Third Round of the Emirates FA Cup", "url": "https://gtfc.co.uk/mariners-drawn-against-reading-in-the-third-round-of-the-emirates-fa-cup/", "snippet": null}, {"category": "match", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "7 days ago", "title": "Mariners Leave It Late To Secure Place In Third Round Of The FA Cup", "url": "https://gtfc.co.uk/mariners-leave-it-late-to-secure-place-in-third-round-of-the-fa-cup/", "snippet": null}, {"category": "latest", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "2 days ago", "title": "The Mariners Files: The Man Who Played Everywhere", "url": "https://gtfc.co.uk/the-mariners-files-the-man-who-played-everywhere/", "snippet": null}, {"category": "latest", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "5 days ago", "title": "Ticket News: Salford City (A) and Tranmere Rovers (H)", "url": "https://gtfc.co.uk/ticket-news-salford-city-a-and-tranmere-rovers-h/", "snippet": null}, {"category": "match", "domain": "vavel.com", "source": "VAVEL", "tier": 1, "freshness": "7 days ago", "title": "Grimsby Town 3-2 Oldham Athletic, Andy Cook nets stoppage-time FA Cup winner", "url": "https://www.vavel.com/en/football/2026/12/05/1282167-grimsby-town-vs-oldham-athletic-live-latest-score-goals-and-fa-cup-updates.html", "snippet": null}, {"category": "latest", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "10 days ago", "title": "Club Statement: Post-Match Incident", "url": "https://gtfc.co.uk/club-statement-post-match-incident/", "snippet": null}, {"category": "latest", "domain": "gtfc.co.uk", "source": "Grimsby Town FC", "tier": 1, "freshness": "5 days ago", "title": "Grimsby Town Announces Community Activities for Christmas 2026", "url": "https://gtfc.co.uk/grimsby-town-announces-community-activities-for-christmas-2026/", "snippet": null}], "SQUAD_META": [{"key": "first", "label": "First team", "competition": "Sky Bet League Two · Emirates FA Cup", "ground": "Blundell Park, Cleethorpes", "manager": "David Artell", "managerRole": "Manager", "blurb": "The Mariners' senior squad — shirt numbers and positions as listed by the club."}], "POSITION_GROUPS": [{"key": "goalkeeper", "label": "Goalkeepers", "singular": "Goalkeeper"}, {"key": "defender", "label": "Defenders", "singular": "Defender"}, {"key": "midfielder", "label": "Midfielders", "singular": "Midfielder"}, {"key": "forward", "label": "Forwards", "singular": "Forward"}], "PLAYERS": [{"squad": "first", "positionGroup": "goalkeeper", "name": "Harvey Cartwright", "shirtNumber": 1}, {"squad": "first", "positionGroup": "goalkeeper", "name": "Christy Pym", "shirtNumber": 31}, {"squad": "first", "positionGroup": "goalkeeper", "name": "Seb Auton", "shirtNumber": 41}, {"squad": "first", "positionGroup": "defender", "name": "Maldini Kacurri", "shirtNumber": 2}, {"squad": "first", "positionGroup": "defender", "name": "Jayden Sweeney", "shirtNumber": 3}, {"squad": "first", "positionGroup": "defender", "name": "Harvey Rodgers", "shirtNumber": 5}, {"squad": "first", "positionGroup": "defender", "name": "Sam Lavelle", "shirtNumber": 6}, {"squad": "first", "positionGroup": "defender", "name": "Joe Foulkes", "shirtNumber": 12}, {"squad": "first", "positionGroup": "defender", "name": "Reece Staunton", "shirtNumber": 16}, {"squad": "first", "positionGroup": "defender", "name": "Cameron McJannet", "shirtNumber": 17}, {"squad": "first", "positionGroup": "defender", "name": "Doug Tharme", "shirtNumber": 24}, {"squad": "first", "positionGroup": "defender", "name": "Alex Graham", "shirtNumber": 36}, {"squad": "first", "positionGroup": "defender", "name": "Charlie Elliott", "shirtNumber": 38}, {"squad": "first", "positionGroup": "midfielder", "name": "Kieran Green", "shirtNumber": 4}, {"squad": "first", "positionGroup": "midfielder", "name": "Cian Doyle", "shirtNumber": 8}, {"squad": "first", "positionGroup": "midfielder", "name": "Ryley Reynolds", "shirtNumber": 11}, {"squad": "first", "positionGroup": "midfielder", "name": "Geza David Turi", "shirtNumber": 15}, {"squad": "first", "positionGroup": "midfielder", "name": "Kristian Catchpole", "shirtNumber": 18}, {"squad": "first", "positionGroup": "midfielder", "name": "Henry Brown", "shirtNumber": 23}, {"squad": "first", "positionGroup": "midfielder", "name": "Fin Cartwright", "shirtNumber": 28}, {"squad": "first", "positionGroup": "midfielder", "name": "Mark Shelton", "shirtNumber": 29}, {"squad": "first", "positionGroup": "forward", "name": "Jamie Walker", "shirtNumber": 7}, {"squad": "first", "positionGroup": "forward", "name": "Iwan Morgan", "shirtNumber": 9}, {"squad": "first", "positionGroup": "forward", "name": "Sonny Finch", "shirtNumber": 10}, {"squad": "first", "positionGroup": "forward", "name": "Justin Amaluzor", "shirtNumber": 14}, {"squad": "first", "positionGroup": "forward", "name": "Josh Andrews", "shirtNumber": 19}, {"squad": "first", "positionGroup": "forward", "name": "Cameron Gardner", "shirtNumber": 22}, {"squad": "first", "positionGroup": "forward", "name": "Charles Vernam", "shirtNumber": 30}, {"squad": "first", "positionGroup": "forward", "name": "Elliot Smith", "shirtNumber": 35}, {"squad": "first", "positionGroup": "forward", "name": "Andy Cook", "shirtNumber": 39}]};
+
+      var ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/";
+      var ESPN_V2 = "https://site.api.espn.com/apis/v2/sports/soccer/";
+      var TSDB = "https://www.thesportsdb.com/api/v1/json/123/";
+      var GTFC_ESPN_ID = "386";
+      var GTFC_TSDB_ID = null;   // looked up by name on first load
+      var L2_TSDB_ID = null;
+
+      var LEAGUES = [
+        { slug: "eng.4", label: "League Two", short: "League Two" },
+        { slug: "eng.fa", label: "FA Cup", short: "FA Cup" },
+        { slug: "eng.league_cup", label: "EFL Cup", short: "EFL Cup" },
+        { slug: "eng.trophy", label: "EFL Trophy", short: "EFL Trophy" }
+      ];
+      var TABS = [
+        { id: "latest", label: "Latest" },
+        { id: "match", label: "Match" },
+        { id: "team-news", label: "Team news" },
+        { id: "transfers", label: "Transfers" }
+      ];
+
+      var state = {
+        tab: "latest",
+        clubOnly: false,
+        squad: "first",
+        articles: null, articlesLive: false,
+        standings: null, standingsLive: false,
+        results: [], fixtures: [], nextMatch: null, matchesLive: false,
+        compStats: null, seasonLive: false,
+        firstTeam: null, firstTeamLive: false,
+        liveScore: null,
+        lastOk: null,
+        autoTimer: null,
+        loading: false
+      };
+
+      /* ---------------- utilities ---------------- */
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function $(id) { return document.getElementById(id); }
+      /* ESPN hands back numbers in several shapes depending on the
+         endpoint: a plain number, a numeric string ("2", "+10"), or an
+         object like { value: 2, displayValue: "2" } — the team schedule
+         feed uses the object form for scores. parseInt on the object
+         gives NaN, which then poisons every score and stat downstream,
+         so all feed numbers go through these two helpers. */
+      function feedNum(v) {
+        if (v == null || v === "") return null;
+        if (typeof v === "object") v = (v.displayValue != null && v.displayValue !== "") ? v.displayValue : v.value;
+        if (v == null || v === "") return null;
+        var n = typeof v === "number" ? v : parseFloat(String(v).replace(/,/g, ""));
+        return isFinite(n) ? n : null;
+      }
+      function feedInt(v, fallback) {
+        var n = feedNum(v);
+        return n == null ? fallback : Math.round(n);
+      }
+      function ordinal(n) {
+        var s = ["th", "st", "nd", "rd"], v = n % 100;
+        return n + (s[(v - 20) % 10] || s[v] || s[0]);
+      }
+      function initials(name) {
+        return name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
+      }
+      function fetchJSON(url, timeoutMs) {
+        var ctrl = ("AbortController" in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000) : null;
+        return fetch(url, ctrl ? { signal: ctrl.signal } : {})
+          .then(function (r) {
+            if (timer) clearTimeout(timer);
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+      }
+      function timeAgo(iso) {
+        if (!iso) return "";
+        var t = new Date(iso).getTime();
+        if (isNaN(t)) return "";
+        var mins = Math.max(1, Math.round((Date.now() - t) / 60000));
+        if (mins < 60) return mins + (mins === 1 ? " min ago" : " mins ago");
+        var hrs = Math.round(mins / 60);
+        if (hrs < 24) return hrs + (hrs === 1 ? " hour ago" : " hours ago");
+        var days = Math.round(hrs / 24);
+        return days + (days === 1 ? " day ago" : " days ago");
+      }
+      function fmtKickoff(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var now = new Date();
+        var sameDay = d.toDateString() === now.toDateString();
+        var tomorrow = new Date(now.getTime() + 86400000).toDateString() === d.toDateString();
+        var time = d.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
+        if (sameDay) return "Today · " + time;
+        if (tomorrow) return "Tomorrow · " + time;
+        return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + " · " + time;
+      }
+      function fmtDayShort(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+      }
+      function relDay(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return "";
+        var now = new Date();
+        if (d.toDateString() === now.toDateString()) return "Today";
+        if (new Date(now.getTime() + 86400000).toDateString() === d.toDateString()) return "Tomorrow";
+        return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+      }
+      function seasonSlug(date) {
+        var y = date.getFullYear(), m = date.getMonth(); // Aug (7) onwards starts a new season
+        var start = m >= 7 ? y : y - 1;
+        return { espn: start, tsdb: start + "-" + (start + 1) };
+      }
+
+      /* ---------------- headlines ---------------- */
+      function categorize(title, desc) {
+        var t = (title + " " + (desc || "")).toLowerCase();
+        if (/transfer|rumour|rumor|signing|target|bid|loan|release clause|contract talks|eye(ing|s)? (a |the )?(move|deal|signing)|joins|joined|signs for/.test(t)) return "transfers";
+        if (/injur|fitness|return(s|ed)? (to|from)|training|team news|doubt|ruled out|boost|sidelined|recover/.test(t)) return "team-news";
+        if (/preview|reaction|player ratings|vs\.? | v |beat|defeat|win over|draw|thriller|comeback|match report/.test(t)) return "match";
+        return "latest";
+      }
+      function parseEspnNews(json, leagueLabel) {
+        var out = [];
+        (json.articles || []).forEach(function (a) {
+          var title = a.headline || "";
+          var desc = a.description || "";
+          if (!title) return;
+          if (!/grimsby|mariners|blundell park/i.test(title + " " + desc)) return;
+          var url = (a.links && a.links.web && a.links.web.href) || "";
+          if (!url) return;
+          out.push({
+            title: title,
+            snippet: desc || null,
+            url: url,
+            source: "ESPN",
+            domain: "espn.com",
+            published: a.published || a.lastModified || null,
+            category: categorize(title, desc),
+            league: leagueLabel
+          });
+        });
+        return out;
+      }
+      function loadNews() {
+        var feeds = [
+          { slug: "eng.4", limit: 60, label: "League Two" },
+          { slug: "eng.fa", limit: 40, label: "FA Cup" },
+          { slug: "eng.league_cup", limit: 30, label: "EFL Cup" }
+        ];
+        var calls = feeds.map(function (f) {
+          return fetchJSON(ESPN + f.slug + "/news?limit=" + f.limit)
+            .then(function (j) { return parseEspnNews(j, f.label); })
+            .catch(function () { return null; });
+        });
+        return Promise.all(calls).then(function (results) {
+          var seen = {}, merged = [];
+          results.forEach(function (list) {
+            if (!list) return;
+            list.forEach(function (a) {
+              var key = a.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+              if (seen[key]) return;
+              seen[key] = 1;
+              merged.push(a);
+            });
+          });
+          if (!merged.length) throw new Error("no live headlines");
+          merged.sort(function (a, b) { return new Date(b.published || 0) - new Date(a.published || 0); });
+          return merged.slice(0, 30);
+        });
+      }
+
+      /* ---------------- fixtures, results, season ---------------- */
+      function pickEventLink(links, relName) {
+        if (!links) return "";
+        for (var i = 0; i < links.length; i++) {
+          var l = links[i];
+          var rel = l.rel || [];
+          if (rel.indexOf(relName) >= 0 && rel.indexOf("desktop") >= 0 && rel.indexOf("event") >= 0 && /^https?:/.test(l.href || "")) return l.href;
+        }
+        return "";
+      }
+      function parseEspnEvent(e, league) {
+        var comp = (e.competitions || [])[0] || {};
+        var competitors = comp.competitors || [];
+        var home = null, away = null;
+        competitors.forEach(function (c) {
+          var row = {
+            name: (c.team && (c.team.displayName || c.team.shortDisplayName)) || "",
+            score: feedInt(c.score, null),
+            winner: !!c.winner
+          };
+          if (c.homeAway === "home") home = row; else away = row;
+        });
+        if (!home || !away) return null;
+        var status = (comp.status && comp.status.type) || (e.status && e.status.type) || {};
+        var completed = !!status.completed;
+        var outcome = null;
+        if (completed && home.score != null && away.score != null) {
+          var lfcHome = /grimsby/i.test(home.name);
+          var lfcScore = lfcHome ? home.score : away.score;
+          var oppScore = lfcHome ? away.score : home.score;
+          var lfcWon = lfcHome ? home.winner : away.winner;
+          var oppWon = lfcHome ? away.winner : home.winner;
+          outcome = lfcScore > oppScore || (lfcScore === oppScore && lfcWon) ? "W"
+            : lfcScore < oppScore || (lfcScore === oppScore && oppWon) ? "L" : "D";
+        }
+        var eventId = e.id || comp.id || "";
+        return {
+          id: eventId,
+          home: home.name, away: away.name,
+          homeScore: home.score, awayScore: away.score,
+          competition: league.label, compShort: league.short,
+          startsAt: e.date, completed: completed,
+          inProgress: status.state === "in",
+          statusDetail: status.shortDetail || status.detail || "",
+          outcome: outcome,
+          venue: (comp.venue && comp.venue.fullName) || "",
+          matchUrl: pickEventLink(e.links, "summary") || (eventId ? "https://www.espn.com/soccer/match/_/gameId/" + eventId : ""),
+          reportUrl: pickEventLink(e.links, "recap") || (eventId ? "https://www.espn.com/soccer/report/_/gameId/" + eventId : ""),
+          statsUrl: pickEventLink(e.links, "stats") || (eventId ? "https://www.espn.com/soccer/matchstats/_/gameId/" + eventId : "")
+        };
+      }
+      function loadSchedules() {
+        var calls = LEAGUES.map(function (league) {
+          return fetchJSON(ESPN + league.slug + "/teams/" + GTFC_ESPN_ID + "/schedule")
+            .then(function (j) {
+              return (j.events || []).map(function (e) { return parseEspnEvent(e, league); }).filter(Boolean);
+            })
+            .catch(function () { return null; });
+        });
+        return Promise.all(calls).then(function (lists) {
+          var ok = lists.some(function (l) { return l && l.length; });
+          if (!ok) throw new Error("no schedule data");
+          var all = [];
+          lists.forEach(function (l) { if (l) all = all.concat(l); });
+          return all;
+        });
+      }
+      function tsdbTeamId() {
+        if (GTFC_TSDB_ID) return Promise.resolve(GTFC_TSDB_ID);
+        return fetchJSON(TSDB + "searchteams.php?t=Grimsby_Town").then(function (j) {
+          var t = (j.teams || []).filter(function (x) { return /grimsby/i.test(x.strTeam || "") && /soccer/i.test(x.strSport || "soccer"); })[0];
+          if (!t) throw new Error("team not found");
+          GTFC_TSDB_ID = t.idTeam; L2_TSDB_ID = t.idLeague || null;
+          return GTFC_TSDB_ID;
+        });
+      }
+      function loadNextMatchTSDB() {
+        return tsdbTeamId().then(function (id) { return fetchJSON(TSDB + "eventsnext.php?id=" + id); }).then(function (j) {
+          var e = (j.events || [])[0];
+          if (!e) throw new Error("no next event");
+          var ts = e.strTimestamp || (e.dateEvent + "T" + (e.strTime || "00:00:00"));
+          if (!/[zZ]|[+-]\d{2}:?\d{2}$/.test(ts)) ts += "Z";
+          return {
+            home: e.strHomeTeam, away: e.strAwayTeam,
+            competition: e.strLeague, compShort: e.strLeague,
+            startsAt: ts, venue: e.strVenue || "",
+            completed: false, inProgress: false, outcome: null,
+            homeScore: null, awayScore: null
+          };
+        });
+      }
+      function blankStats(label) {
+        return { label: label, played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0,
+          goalDifference: 0, cleanSheets: 0, points: null, position: null, note: null, form: "",
+          homePlayed: 0, homeWon: 0, homeDrawn: 0, homeLost: 0,
+          awayPlayed: 0, awayWon: 0, awayDrawn: 0, awayLost: 0, _formList: [] };
+      }
+      function computeCompStats(matches, plRow) {
+        var byComp = {}, order = [];
+        matches.forEach(function (m) {
+          if (!m.completed || m.homeScore == null || m.awayScore == null) return;
+          var key = m.compShort;
+          if (!byComp[key]) { byComp[key] = blankStats(key); order.push(key); }
+          var s = byComp[key];
+          var lfcHome = /grimsby/i.test(m.home);
+          var gf = lfcHome ? m.homeScore : m.awayScore;
+          var ga = lfcHome ? m.awayScore : m.homeScore;
+          s.played++; s.goalsFor += gf; s.goalsAgainst += ga;
+          if (ga === 0) s.cleanSheets++;
+          if (m.outcome === "W") s.won++; else if (m.outcome === "L") s.lost++; else s.drawn++;
+          if (lfcHome) { s.homePlayed++; if (m.outcome === "W") s.homeWon++; else if (m.outcome === "L") s.homeLost++; else s.homeDrawn++; }
+          else { s.awayPlayed++; if (m.outcome === "W") s.awayWon++; else if (m.outcome === "L") s.awayLost++; else s.awayDrawn++; }
+          s._formList.push({ at: m.startsAt, o: m.outcome });
+        });
+        var stats = order.map(function (key) {
+          var s = byComp[key];
+          s.goalDifference = s.goalsFor - s.goalsAgainst;
+          s._formList.sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
+          s.form = s._formList.map(function (f) { return f.o; }).join("");
+          delete s._formList;
+          return s;
+        });
+        var pref = { "League Two": 0, "FA Cup": 1, "EFL Cup": 2, "EFL Trophy": 3 };
+        stats.sort(function (a, b) { return (pref[a.label] != null ? pref[a.label] : 9) - (pref[b.label] != null ? pref[b.label] : 9); });
+        stats.forEach(function (s) {
+          if (s.label === "League Two") {
+            s.points = plRow ? plRow.points : s.won * 3 + s.drawn;
+            s.position = plRow ? plRow.position : null;
+          }
+        });
+        return stats;
+      }
+
+      /* ---------------- league table ---------------- */
+      function parseEspnStandings(json) {
+        var children = json.children || [];
+        var entries = children.length && children[0].standings ? children[0].standings.entries : null;
+        if (!entries || !entries.length) throw new Error("no standings");
+        return entries.map(function (e, idx) {
+          var stats = {};
+          (e.stats || []).forEach(function (s) { stats[s.name] = (s.displayValue != null && s.displayValue !== "") ? s.displayValue : s.value; });
+          return {
+            position: feedInt(stats.rank, idx + 1),
+            team: (e.team && e.team.displayName) || "",
+            played: feedInt(stats.gamesPlayed, 0),
+            won: feedInt(stats.wins, 0),
+            drawn: feedInt(stats.ties, 0),
+            lost: feedInt(stats.losses, 0),
+            goalDifference: feedInt(stats.pointDifferential, 0),
+            points: feedInt(stats.points, 0)
+          };
+        }).sort(function (a, b) { return a.position - b.position; });
+      }
+      function loadTable() {
+        var season = seasonSlug(new Date());
+        return fetchJSON(ESPN_V2 + "eng.4/standings?season=" + season.espn)
+          .then(parseEspnStandings)
+          .catch(function () {
+            return tsdbTeamId().then(function () {
+              if (!L2_TSDB_ID) throw new Error("no league id");
+              return fetchJSON(TSDB + "lookuptable.php?l=" + L2_TSDB_ID + "&s=" + season.tsdb);
+            }).then(function (j) {
+              var rows = j.table || [];
+              if (!rows.length) throw new Error("no table");
+              return rows.map(function (r, idx) {
+                return {
+                  position: feedInt(r.intRank, idx + 1), team: r.strTeam,
+                  played: feedInt(r.intPlayed, 0), won: feedInt(r.intWin, 0),
+                  drawn: feedInt(r.intDraw, 0), lost: feedInt(r.intLoss, 0),
+                  goalDifference: feedInt(r.intGoalDifference, 0), points: feedInt(r.intPoints, 0)
+                };
+              }).sort(function (a, b) { return a.position - b.position; });
+            });
+          });
+      }
+
+      /* ---------------- first-team squad ---------------- */
+      function positionGroup(pos) {
+        var p = (pos || "").toLowerCase();
+        if (p.indexOf("goalkeeper") >= 0) return "goalkeeper";
+        if (p.indexOf("back") >= 0 || p.indexOf("defen") >= 0) return "defender";
+        if (p.indexOf("midfield") >= 0) return "midfielder";
+        return "forward";
+      }
+      function loadFirstTeam() {
+        return tsdbTeamId().then(function (id) { return fetchJSON(TSDB + "lookup_all_players.php?id=" + id); }).then(function (j) {
+          var players = (j.player || []).filter(function (p) { return p.strPlayer; }).map(function (p) {
+            return { name: p.strPlayer, shirtNumber: feedInt(p.strNumber, null), positionGroup: positionGroup(p.strPosition), positionLabel: p.strPosition || "" };
+          });
+          if (players.length < 11) throw new Error("squad too small");
+          return players;
+        });
+      }
+
+      /* ---------------- live score for the hero match ---------------- */
+      function loadLiveScore(next) {
+        if (!next) return Promise.resolve(null);
+        var d = new Date(next.startsAt);
+        var ymd = d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, "0") + String(d.getUTCDate()).padStart(2, "0");
+        var slugs = /fa cup/i.test(next.competition) ? ["eng.fa", "eng.4"] : /trophy/i.test(next.competition) ? ["eng.trophy", "eng.4"] : ["eng.4", "eng.fa", "eng.league_cup", "eng.trophy"];
+        var calls = slugs.map(function (slug) {
+          return fetchJSON(ESPN + slug + "/scoreboard?dates=" + ymd).catch(function () { return null; });
+        });
+        return Promise.all(calls).then(function (boards) {
+          for (var i = 0; i < boards.length; i++) {
+            var b = boards[i];
+            if (!b || !b.events) continue;
+            for (var k = 0; k < b.events.length; k++) {
+              var e = b.events[k];
+              if (!/grimsby/i.test(e.name || "")) continue;
+              var league = LEAGUES.filter(function (l) { return l.slug === slugs[i]; })[0] || LEAGUES[0];
+              var parsed = parseEspnEvent(e, league);
+              if (parsed && (parsed.inProgress || parsed.completed)) return parsed;
+            }
+          }
+          return null;
+        }).catch(function () { return null; });
+      }
+      /* ---------------- rendering: hero & countdown ---------------- */
+      var countdownTarget = null;
+      function renderHero() {
+        var m = state.nextMatch;
+        if (!m) return;
+        countdownTarget = new Date(m.startsAt).getTime();
+        $("heroComp").textContent = m.competition || "Next match";
+        $("heroTitle").textContent = m.home + " v " + m.away;
+        $("kickoffLabel").textContent = fmtKickoff(m.startsAt);
+        $("heroVenue").textContent = m.venue ? m.venue + (m.venue === "Blundell Park" ? ", Cleethorpes" : "") : "Venue to be confirmed";
+        tickCountdown();
+      }
+      function tickCountdown() {
+        var box = $("countdown"), units = $("countdownUnits"), chip = $("liveChip"), score = $("heroScore");
+        if (!countdownTarget || isNaN(countdownTarget)) { box.hidden = true; return; }
+        var diff = countdownTarget - Date.now();
+        var live = state.liveScore;
+        if (live && live.inProgress) {
+          chip.hidden = false;
+          box.hidden = true;
+          score.hidden = false;
+          score.textContent = live.home + " " + feedInt(live.homeScore, 0) + "–" + feedInt(live.awayScore, 0) + " " + live.away + (live.statusDetail ? " · " + live.statusDetail : "");
+          return;
+        }
+        if (live && live.completed && live.homeScore != null && live.awayScore != null) {
+          chip.hidden = true;
+          box.hidden = true;
+          score.hidden = false;
+          score.textContent = "Full time: " + live.home + " " + live.homeScore + "–" + live.awayScore + " " + live.away;
+          return;
+        }
+        score.hidden = true;
+        if (diff <= 0 && diff > -2.5 * 3600000) {
+          chip.hidden = false;
+          box.hidden = true;
+          return;
+        }
+        chip.hidden = true;
+        if (diff <= 0) { box.hidden = true; return; }
+        box.hidden = false;
+        var days = Math.floor(diff / 86400000);
+        var hrs = Math.floor(diff % 86400000 / 3600000);
+        var mins = Math.floor(diff % 3600000 / 60000);
+        var secs = Math.floor(diff % 60000 / 1000);
+        var parts = [
+          { v: days, l: "Days" }, { v: hrs, l: "Hrs" }, { v: mins, l: "Min" }, { v: secs, l: "Sec" }
+        ];
+        units.innerHTML = parts.map(function (p) {
+          return '<div class="unit"><b>' + String(p.v).padStart(2, "0") + "</b><i>" + p.l + "</i></div>";
+        }).join("");
+      }
+
+      /* ---------------- rendering: results & fixtures ---------------- */
+      var FOTMOB_GTFC = "https://www.fotmob.com/teams/10005/overview/grimsby-town";
+      function highlightsLink(m) {
+        return {
+          label: "Highlights",
+          title: "Search YouTube for the match highlights",
+          url: "https://www.youtube.com/results?search_query=" + encodeURIComponent(m.home + " v " + m.away + " highlights")
+        };
+      }
+      function matchLinkSet(m) {
+        var set = [];
+        if (m.reportUrl) set.push({ label: "Report", title: "Match report on ESPN", url: m.reportUrl });
+        if (m.statsUrl) set.push({ label: "Stats", title: "Match stats on ESPN", url: m.statsUrl });
+        if (!set.length) set.push({ label: "FotMob", title: "Match report and stats on FotMob", url: FOTMOB_GTFC });
+        return set.concat([highlightsLink(m)]);
+      }
+      var extIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+      function renderBand() {
+        var rl = $("resultsList");
+        if (state.results.length) {
+          rl.innerHTML = state.results.slice(0, 5).map(function (m) {
+            var line = (m.homeScore != null && m.awayScore != null)
+              ? esc(m.home) + " " + m.homeScore + "–" + m.awayScore + " " + esc(m.away)
+              : esc(m.home) + " v " + esc(m.away);
+            var matchName = m.home + " v " + m.away;
+            var links = "";
+            links = '<span class="result-links">' + matchLinkSet(m).map(function (l) {
+              return '<a href="' + esc(l.url) + '" target="_blank" rel="noreferrer" aria-label="' + esc(l.title) + ': ' + esc(matchName) + '">' + esc(l.label) + ' ' + extIcon + "</a>";
+            }).join("") + "</span>";
+            return '<li class="result"><span class="outcome ' + esc(m.outcome || "D") + '">' + esc(m.outcome || "–") + '</span>' +
+              '<span class="result-main"><span class="result-top"><span class="match">' + line + '</span>' +
+              '<span class="comp">' + esc(m.compShort || m.competition) + "</span></span>" +
+              links + "</span></li>";
+          }).join("");
+        } else {
+          rl.innerHTML = '<li class="none">No recent results from the feed yet.</li>';
+        }
+        var fl = $("fixturesList");
+        if (state.fixtures.length) {
+          fl.innerHTML = state.fixtures.slice(0, 5).map(function (m) {
+            return '<li><span class="fdate">' + esc(fmtDayShort(m.startsAt)) + '</span>' +
+              '<span class="match">' + esc(m.home) + " v " + esc(m.away) + '</span>' +
+              '<span class="comp">' + esc(m.compShort || m.competition) + "</span></li>";
+          }).join("");
+        } else {
+          fl.innerHTML = '<li class="none">No upcoming fixtures from the feed yet.</li>';
+        }
+      }
+
+      /* ---------------- rendering: build-up ticker ---------------- */
+      function normTeam(name) {
+        return String(name || "").toLowerCase().replace(/\b(fc|afc|united utd)\b/g, "").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+      }
+      function teamMatches(a, b) {
+        var na = normTeam(a), nb = normTeam(b);
+        if (!na || !nb) return false;
+        return na === nb || na.indexOf(nb) >= 0 || nb.indexOf(na) >= 0 ||
+          na.replace(/ united$/, "") === nb.replace(/ united$/, "");
+      }
+      function findStanding(name) {
+        var rows = state.standings || FALLBACK.STANDINGS || [];
+        for (var i = 0; i < rows.length; i++) if (teamMatches(rows[i].team, name)) return rows[i];
+        return null;
+      }
+      function buildTickerItems() {
+        var items = [];
+        var m = state.nextMatch;
+        if (!m) return items;
+        var opp = /grimsby/i.test(m.home) ? m.away : m.home;
+        var lfcHome = /grimsby/i.test(m.home);
+        items.push({ tag: "Next up", text: m.home + " v " + m.away + " · " + (m.competition || "") + " · " + fmtKickoff(m.startsAt) + (m.venue ? " · " + m.venue : "") });
+        var ms = new Date(m.startsAt).getTime() - Date.now();
+        if (ms > 0) {
+          var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), mi = Math.floor(ms % 3600000 / 60000);
+          items.push({ tag: "Countdown", text: "Kick-off in " + (d > 0 ? d + (d === 1 ? " day " : " days ") : "") + h + " hrs " + mi + " mins" });
+        } else if (state.liveScore && state.liveScore.inProgress) {
+          items.push({ tag: "Live", text: "It's under way: " + state.liveScore.home + " " + feedInt(state.liveScore.homeScore, 0) + "–" + feedInt(state.liveScore.awayScore, 0) + " " + state.liveScore.away });
+        }
+        /* Match-up: league positions & records, when both sides are in the table */
+        var lfcRow = findStanding("Grimsby Town");
+        var oppRow = findStanding(opp);
+        if (lfcRow && oppRow && /league two/i.test(m.competition || "")) {
+          items.push({ tag: "Match-up", text: "League: Grimsby " + ordinal(lfcRow.position) + " on " + lfcRow.points + " pts · " + opp + " " + ordinal(oppRow.position) + " on " + oppRow.points + " pts — " + Math.abs(lfcRow.points - oppRow.points) + (Math.abs(lfcRow.points - oppRow.points) === 1 ? " point" : " points") + " between them" });
+          items.push({ tag: "Match-up", text: opp + " record: P" + oppRow.played + " W" + oppRow.won + " D" + oppRow.drawn + " L" + oppRow.lost + ", goal difference " + (oppRow.goalDifference > 0 ? "+" + oppRow.goalDifference : oppRow.goalDifference) });
+          items.push({ tag: "Match-up", text: "Grimsby record: P" + lfcRow.played + " W" + lfcRow.won + " D" + lfcRow.drawn + " L" + lfcRow.lost + ", goal difference " + (lfcRow.goalDifference > 0 ? "+" + lfcRow.goalDifference : lfcRow.goalDifference) });
+        }
+        /* Town's record in this competition, incl. home/away split */
+        var cs = null;
+        (state.compStats || []).forEach(function (s) { if ((m.compShort && s.label === m.compShort) || s.label === m.competition) cs = s; });
+        if (cs && cs.played) {
+          items.push({ tag: "Form guide", text: "Town in the " + cs.label + ": P" + cs.played + " W" + cs.won + " D" + cs.drawn + " L" + cs.lost + " · " + cs.goalsFor + " scored, " + cs.goalsAgainst + " conceded · " + cs.cleanSheets + " clean sheets" });
+          if (lfcHome && cs.homePlayed) items.push({ tag: "At Blundell Park", text: "Home record in the " + cs.label + ": P" + cs.homePlayed + " W" + cs.homeWon + " D" + cs.homeDrawn + " L" + cs.homeLost });
+          if (!lfcHome && cs.awayPlayed) items.push({ tag: "On the road", text: "Away record in the " + cs.label + ": P" + cs.awayPlayed + " W" + cs.awayWon + " D" + cs.awayDrawn + " L" + cs.awayLost });
+          if (cs.form) items.push({ tag: "Form", text: "Recent form (" + cs.label + ", oldest first): " + cs.form.split("").slice(-5).join(" · ") });
+        }
+        /* Last time out */
+        if (state.results.length) {
+          var last = state.results[0];
+          if (last.homeScore != null && last.awayScore != null) {
+            items.push({ tag: "Last time out", text: last.home + " " + last.homeScore + "–" + last.awayScore + " " + last.away + " (" + (last.compShort || last.competition) + ")" });
+          }
+        }
+        /* Team updates for THIS match only: headlines about the next
+           opponent first, then general Grimsby team news. Anything
+           naming a different opponent (e.g. the previous match's) is
+           left out — it belongs to that game, not this build-up. */
+        var seen = {}, updates = [];
+        var oppKey = opp ? opp.toLowerCase().replace(/^fc /, "").split(" ")[0] : "";
+        var others = {};
+        function noteOther(name) {
+          var k = String(name || "").toLowerCase().replace(/^fc /, "").split(" ")[0];
+          if (k && k.length > 2 && k !== "grimsby" && k !== oppKey) others[k] = 1;
+        }
+        state.results.forEach(function (r) { noteOther(r.home); noteOther(r.away); });
+        state.fixtures.forEach(function (f) { noteOther(f.home); noteOther(f.away); });
+        (state.standings || []).forEach(function (r) { noteOther(r.team); });
+        (state.articles || []).forEach(function (a) {
+          var mm = (a.title || "").match(/(?:vs\.?|against|before)\s+([A-Z][A-Za-z]+)/) || (a.title || "").match(/([A-Z][A-Za-z]+)\s+visit/i);
+          if (mm) noteOther(mm[1]);
+        });
+        function aboutOther(title) {
+          var t = " " + String(title || "").toLowerCase() + " ";
+          return Object.keys(others).some(function (k) { return t.indexOf(" " + k) >= 0 || t.indexOf(k + " ") >= 0 || t.indexOf(k + "'") >= 0; });
+        }
+        var arts = state.articles || [];
+        arts.forEach(function (a) { if (oppKey && a.title && a.title.toLowerCase().indexOf(oppKey) >= 0 && !aboutOther(a.title)) updates.push(a); });
+        arts.forEach(function (a) { if (a.category === "team-news" && !aboutOther(a.title)) updates.push(a); });
+        arts.forEach(function (a) { if (!aboutOther(a.title)) updates.push(a); });
+        updates.forEach(function (a) {
+          if (items.length >= 14 || seen[a.title]) return;
+          seen[a.title] = 1;
+          items.push({ tag: a.category === "team-news" ? "Team news" : "Latest", text: a.title, url: a.url });
+        });
+        return items;
+      }
+      function renderTicker() {
+        var track = $("tickerTrack");
+        if (!track) return;
+        var m = state.nextMatch;
+        $("tickerVs").textContent = m ? "· v " + (/grimsby/i.test(m.home) ? m.away : m.home) : "";
+        var items = buildTickerItems();
+        if (!items.length) items = [{ tag: "Next up", text: "Build-up to the Mariners' next match — team news and match-up stats will appear here as the feeds update." }];
+        var setHtml = '<div class="ticker-set">' + items.map(function (it) {
+          var inner = '<span class="tag">' + esc(it.tag) + "</span><span>" + esc(it.text) + "</span>";
+          return '<span class="ticker-item">' + inner + '</span><span class="ticker-sep" aria-hidden="true">◆</span>';
+        }).join("") + "</div>";
+        /* Two identical sets make the -50% loop seamless. Items are
+           plain text on purpose: links inside a moving, clipped track
+           can't be tapped reliably — the same headlines are clickable
+           in the news list below. */
+        var dupHtml = setHtml.replace('class="ticker-set"', 'class="ticker-set" aria-hidden="true"');
+        track.innerHTML = setHtml + dupHtml;
+        var chars = items.reduce(function (n, it) { return n + it.text.length + it.tag.length; }, 0);
+        track.style.animationDuration = Math.max(30, Math.round(chars / 9)) + "s";
+      }
+
+      /* ---------------- rendering: season ---------------- */
+      function statCell(label, value) {
+        return '<div class="stat-cell"><b>' + esc(value) + "</b><i>" + esc(label) + "</i></div>";
+      }
+      function formBadges(form) {
+        if (!form) return "—";
+        return '<span class="form-badges">' + form.split("").slice(-5).map(function (f) {
+          return '<span class="fb ' + esc(f) + '">' + esc(f) + "</span>";
+        }).join("") + "</span>";
+      }
+      function renderSeason() {
+        var stats = state.compStats;
+        if (!stats || !stats.length) {
+          $("totalsGrid").innerHTML = "";
+          $("winRate").textContent = "Season stats are unavailable from the feed right now.";
+          $("compGrid").innerHTML = "";
+          return;
+        }
+        var t = { played: 0, won: 0, drawn: 0, lost: 0, goalsFor: 0, goalsAgainst: 0, cleanSheets: 0 };
+        stats.forEach(function (s) {
+          t.played += feedInt(s.played, 0); t.won += feedInt(s.won, 0); t.drawn += feedInt(s.drawn, 0); t.lost += feedInt(s.lost, 0);
+          t.goalsFor += feedInt(s.goalsFor, 0); t.goalsAgainst += feedInt(s.goalsAgainst, 0); t.cleanSheets += feedInt(s.cleanSheets, 0);
+        });
+        var gd = t.goalsFor - t.goalsAgainst;
+        var cells = [
+          { label: "Played", value: t.played }, { label: "Won", value: t.won },
+          { label: "Drawn", value: t.drawn }, { label: "Lost", value: t.lost },
+          { label: "Goals for", value: t.goalsFor }, { label: "Goals against", value: t.goalsAgainst },
+          { label: "Goal diff", value: gd > 0 ? "+" + gd : "" + gd }, { label: "Clean sheets", value: t.cleanSheets }
+        ];
+        $("totalsGrid").innerHTML = cells.map(function (c) {
+          return '<div class="cell"><b>' + esc(c.value) + "</b><i>" + esc(c.label) + "</i></div>";
+        }).join("");
+        var winRate = t.played ? Math.round(t.won / t.played * 100) : 0;
+        $("winRate").textContent = winRate + "% win rate across the " + stats.length + (stats.length === 1 ? " competition." : " competitions.");
+        $("compGrid").innerHTML = stats.map(function (s) {
+          var head = "";
+          if (s.points != null && s.position != null) head = '<p class="pos">' + ordinal(s.position) + " · " + s.points + " pts</p>";
+          else if (s.points != null) head = '<p class="pos">' + s.points + " pts</p>";
+          else if (s.note) head = '<p class="pos">' + esc(s.note) + "</p>";
+          return '<article class="comp-card"><header><h3>' + esc(s.label) + "</h3>" + head + "</header>" +
+            '<div class="stat-row">' + statCell("Played", s.played) + statCell("Won", s.won) + statCell("Drawn", s.drawn) + statCell("Lost", s.lost) + "</div>" +
+            '<div class="stat-row divided">' + statCell("For", s.goalsFor) + statCell("Against", s.goalsAgainst) +
+            statCell("Diff", s.goalDifference > 0 ? "+" + s.goalDifference : "" + s.goalDifference) +
+            statCell("Clean sheets", s.cleanSheets != null ? s.cleanSheets : "—") + "</div>" +
+            '<div class="comp-extra"><p><span class="k">Home</span> P' + s.homePlayed + " · W" + s.homeWon + " D" + s.homeDrawn + " L" + s.homeLost +
+            ' &nbsp;·&nbsp; <span class="k">Away</span> P' + s.awayPlayed + " · W" + s.awayWon + " D" + s.awayDrawn + " L" + s.awayLost + "</p>" +
+            '<p><span class="k">Form</span> ' + formBadges(s.form) + "</p></div></article>";
+        }).join("");
+        $("seasonNote").innerHTML = state.seasonLive
+          ? "Worked out live from the results feed at the last refresh."
+          : "<b>Saved copy:</b> the results feed couldn't be reached, so these are the season figures as they stood on Sat 12 Dec 2026, midday.";
+      }
+
+      /* ---------------- rendering: table ---------------- */
+      function renderTable() {
+        var rows = state.standings || [];
+        $("tableBody").innerHTML = rows.map(function (r) {
+          var zone = r.position <= 3 ? '<span class="zone ucl" aria-hidden="true"></span>'
+            : r.position <= 7 ? '<span class="zone po" aria-hidden="true"></span>'
+            : r.position >= 23 ? '<span class="zone rel" aria-hidden="true"></span>' : "";
+          return '<tr' + (/grimsby/i.test(r.team) ? ' class="gtfc"' : "") + ">" +
+            "<td>" + zone + esc(r.position) + "</td><td>" + esc(r.team) + "</td>" +
+            '<td class="num">' + esc(r.played) + '</td><td class="num hide-sm">' + esc(r.won) + '</td>' +
+            '<td class="num hide-sm">' + esc(r.drawn) + '</td><td class="num hide-sm">' + esc(r.lost) + "</td>" +
+            '<td class="num">' + esc(r.goalDifference > 0 ? "+" + r.goalDifference : r.goalDifference) + "</td>" +
+            '<td class="num"><b>' + esc(r.points) + "</b></td></tr>";
+        }).join("");
+        $("tableNote").innerHTML = state.standingsLive
+          ? ""
+          : "<b>Saved copy:</b> the standings feed couldn't be reached — this is the table as it stood on Sat 12 Dec 2026, midday.";
+      }
+
+      /* ---------------- rendering: headlines ---------------- */
+      function sourceLine(a, light) {
+        var when = a.published ? timeAgo(a.published) : (a.freshness || "");
+        return '<p class="source-line' + (light ? " light" : "") + '"><span class="src"><span class="dot" aria-hidden="true"></span>' +
+          esc(a.source) + "</span>" + (when ? "<span>" + esc(when) + "</span>" : "") +
+          (a.league ? '<span class="top-src">' + esc(a.league) + "</span>" : "") + "</p>";
+      }
+      function filteredArticles() {
+        var list = state.articles || [];
+        return list.filter(function (a) {
+          if (state.clubOnly && a.domain !== "gtfc.co.uk") return false;
+          if (state.tab === "latest") return true;
+          return a.category === state.tab;
+        });
+      }
+      function renderNews() {
+        var area = $("newsArea");
+        var list = filteredArticles();
+        $("newsUpdated").textContent = state.articlesLive && state.lastOk
+          ? "Live headlines · updated " + state.lastOk.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" })
+          : "Saved headlines from 12 Dec 2026";
+        if (!list.length) {
+          area.innerHTML = '<p class="empty-note">' + (state.clubOnly
+            ? "No official club-site stories right now. The Club only filter shows stories published on gtfc.co.uk — the live feed carries the wider press, so this view fills from the saved club headlines when the feed is down."
+            : "No stories in this section from the live feed right now. Try Latest, or press Refresh.") + "</p>";
+          return;
+        }
+        var top = list[0], rest = list.slice(1);
+        var html = '<article class="top-story"><p class="kicker">Top story</p>' +
+          '<a href="' + esc(top.url) + '" target="_blank" rel="noreferrer"><h2>' + esc(top.title) + "</h2></a>" +
+          (top.snippet ? '<p class="snippet">' + esc(top.snippet) + "</p>" : "") +
+          sourceLine(top, true) + "</article>";
+        if (rest.length) {
+          html += '<ul class="headlines">' + rest.map(function (a) {
+            return '<li><a href="' + esc(a.url) + '" target="_blank" rel="noreferrer"><span class="ttl">' + esc(a.title) + "</span></a>" +
+              sourceLine(a, false) + "</li>";
+          }).join("") + "</ul>";
+        }
+        if (!state.articlesLive) {
+          html = '<p class="feed-note" style="margin-top:1rem"><b>Saved copy:</b> the live news feed couldn\'t be reached, so these are the headlines gathered on Sat 12 Dec 2026, midday. Press Refresh to try the live feed again.</p>' + html;
+        }
+        area.innerHTML = html;
+      }
+      function renderTabs() {
+        $("tabs").innerHTML = TABS.map(function (t) {
+          return '<button type="button" class="pill' + (state.tab === t.id ? " active" : "") + '" data-tab="' + esc(t.id) + '" aria-pressed="' + (state.tab === t.id) + '">' + esc(t.label) + "</button>";
+        }).join("");
+        Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (btn) {
+          btn.addEventListener("click", function () {
+            state.tab = btn.getAttribute("data-tab");
+            renderTabs(); renderNews();
+          });
+        });
+      }
+
+      /* ---------------- rendering: insiders ---------------- */
+      var MEDIA = [
+        { name: "Grimsby Town FC", who: "The club's official site", url: "https://gtfc.co.uk/category/club-news/", match: /gtfc|grimsby town fc/i, ini: "GT" },
+        { name: "Grimsby Live", who: "Grimsby Telegraph sport", url: "https://www.grimsbytelegraph.co.uk/sport/", match: /grimsby live|telegraph/i, ini: "GL" },
+        { name: "BBC Sport", who: "Grimsby Town page", url: "https://www.bbc.co.uk/sport/football/teams/grimsby-town", match: /bbc/i, ini: "BB" },
+        { name: "Cod Almighty", who: "The Mariners fanzine", url: "https://www.codalmighty.com/", match: /cod almighty/i, ini: "CA" },
+        { name: "NewsNow", who: "Every Town story in one feed", url: "https://www.newsnow.co.uk/h/Sport/Football/League+Two/Grimsby+Town", match: /newsnow/i, ini: "NN" },
+        { name: "FotMob", who: "Fixtures, stats and line-ups", url: "https://www.fotmob.com/teams/10005/overview/grimsby-town", match: /fotmob/i, ini: "FM" }
+      ];
+      function renderInsiders() {
+        var arts = state.articles || [];
+        $("insiderGrid").innerHTML = MEDIA.map(function (s) {
+          var cover = arts.filter(function (a) { return s.match.test((a.source || "") + " " + (a.domain || "")); }).slice(0, 3);
+          var listHtml = cover.length
+            ? "<h4>Latest from them</h4><ul>" + cover.map(function (c) {
+                var when = c.published ? timeAgo(c.published) : (c.freshness || "");
+                return '<li><a href="' + esc(c.url) + '" target="_blank" rel="noreferrer"><span class="ttl">' + esc(c.title) + '</span></a>' +
+                  '<span class="meta">' + esc(c.source) + (when ? " · " + esc(when) : "") + "</span></li>";
+              }).join("") + "</ul>"
+            : "";
+          return '<article class="insider-card"><header><span class="avatar" aria-hidden="true">' + esc(s.ini) + "</span>" +
+            "<div><h3>" + esc(s.name) + '</h3><p class="who">' + esc(s.who) + "</p></div></header>" +
+            '<a class="live-card" href="' + esc(s.url) + '" target="_blank" rel="noreferrer"><span><span class="t">Open ' + esc(s.name) + '</span>' +
+            '<span class="d">The latest Mariners news, straight from the source</span></span>' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>' +
+            listHtml + "</article>";
+        }).join("");
+      }
+
+      /* ---------------- rendering: squads ---------------- */
+      function renderSquads() {
+        $("squadTabs").innerHTML = FALLBACK.SQUAD_META.map(function (s) {
+          return '<button type="button" role="tab" class="pill' + (state.squad === s.key ? " active" : "") + '" data-squad="' + esc(s.key) + '" aria-selected="' + (state.squad === s.key) + '">' + esc(s.label) + "</button>";
+        }).join("");
+        Array.prototype.forEach.call($("squadTabs").querySelectorAll("button"), function (btn) {
+          btn.addEventListener("click", function () {
+            state.squad = btn.getAttribute("data-squad");
+            renderSquads();
+          });
+        });
+        var meta = FALLBACK.SQUAD_META.filter(function (s) { return s.key === state.squad; })[0];
+        var players, note;
+        if (state.squad === "first" && state.firstTeam) {
+          players = state.firstTeam;
+          note = state.firstTeamLive
+            ? "First-team squad fetched live from TheSportsDB at the last refresh."
+            : "The live squad feed couldn't be reached — this is the club's first-team list as gathered on 12 Dec 2026.";
+        } else {
+          players = FALLBACK.PLAYERS.filter(function (p) { return p.squad === state.squad; });
+          note = state.squad === "first"
+            ? "First-team list from gtfc.co.uk, as gathered on 12 Dec 2026."
+            : "";
+        }
+        var groupsHtml = FALLBACK.POSITION_GROUPS.map(function (g) {
+          var inGroup = players.filter(function (p) { return p.positionGroup === g.key; });
+          if (!inGroup.length) return "";
+          inGroup.sort(function (a, b) {
+            var an = a.shirtNumber == null ? 999 : a.shirtNumber, bn = b.shirtNumber == null ? 999 : b.shirtNumber;
+            return an - bn || a.name.localeCompare(b.name);
+          });
+          return '<div class="pos-group"><h4>' + esc(g.label) + ' (' + inGroup.length + ')</h4><ul>' + inGroup.map(function (p) {
+            var label = p.positionLabel || g.singular;
+            return '<li class="player">' + (p.shirtNumber != null
+              ? '<span class="num">' + esc(p.shirtNumber) + "</span>"
+              : '<span class="ini" aria-hidden="true">' + esc(initials(p.name)) + "</span>") +
+              '<span><span class="nm">' + esc(p.name) + '</span><span class="ps">' + esc(label) + "</span></span></li>";
+          }).join("") + "</ul></div>";
+        }).join("");
+        $("squadCard").innerHTML =
+          '<div class="squad-head"><h3>' + esc(meta.label) + '</h3><p class="mgr"><b>' + esc(meta.manager) + "</b> · " + esc(meta.managerRole) + "</p></div>" +
+          '<p class="squad-meta"><span>' + esc(meta.competition) + "</span><span>" + esc(meta.ground) + "</span><span>" + players.length + " players</span></p>" +
+          '<p class="squad-blurb">' + esc(meta.blurb) + "</p>" + groupsHtml +
+          '<p class="squad-note">' + esc(note) + "</p>";
+      }
+
+      /* ---------------- status ---------------- */
+      function setStatus(mode, text) {
+        var el = $("feedStatus");
+        el.className = "feed-status" + (mode === "live" ? "" : " " + mode);
+        $("feedStatusText").textContent = text;
+        $("feedUpdated").textContent = state.lastOk
+          ? "· last updated " + state.lastOk.toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" })
+          : "";
+      }
+
+      /* ---------------- the refresh cycle ---------------- */
+      function applyFallbacks() {
+        if (!state.articles) {
+          state.articles = FALLBACK.ARTICLES.map(function (a) {
+            return { title: a.title, snippet: a.snippet, url: a.url, source: a.source, domain: a.domain, published: null, freshness: a.freshness, category: a.category, league: null };
+          });
+          state.articlesLive = false;
+        }
+        if (!state.standings) { state.standings = FALLBACK.STANDINGS; state.standingsLive = false; }
+        if (!state.compStats) { state.compStats = FALLBACK.COMP_STATS; state.seasonLive = false; }
+        if (!state.results.length) {
+          state.results = FALLBACK.RESULTS.map(function (r) {
+            var parts = r.score.split("-");
+            return { home: r.home, away: r.away, homeScore: feedInt(parts[0], null), awayScore: feedInt(parts[1], null), competition: r.competition, compShort: r.competition, outcome: r.outcome, startsAt: null, completed: true, reportUrl: "", statsUrl: "" };
+          });
+        }
+        if (!state.nextMatch) {
+          state.nextMatch = { home: "Chesterfield", away: "Grimsby Town", competition: "League Two", compShort: "League Two", startsAt: FALLBACK.NEXT_MATCH_ISO, venue: "SMH Group Stadium", completed: false, inProgress: false, outcome: null, homeScore: null, awayScore: null };
+        }
+        if (!state.fixtures.length) {
+          var now = Date.now();
+          var fx = [{ home: state.nextMatch.home, away: state.nextMatch.away, competition: state.nextMatch.competition, compShort: state.nextMatch.compShort, startsAt: state.nextMatch.startsAt }];
+          FALLBACK.FIXTURES.forEach(function (f) { fx.push({ home: f.home, away: f.away, competition: f.competition, compShort: f.competition, startsAt: f.startsAt }); });
+          state.fixtures = fx.filter(function (f) { return new Date(f.startsAt).getTime() > now - 2 * 3600000; });
+        }
+        if (!state.firstTeam) {
+          state.firstTeam = FALLBACK.PLAYERS.filter(function (p) { return p.squad === "first"; })
+            .map(function (p) { return { name: p.name, shirtNumber: p.shirtNumber, positionGroup: p.positionGroup, positionLabel: "" }; });
+          state.firstTeamLive = false;
+        }
+      }
+
+      function refresh(manual) {
+        if (state.loading) return Promise.resolve();
+        state.loading = true;
+        var btn = $("refreshBtn");
+        btn.classList.add("loading");
+        if (manual) setStatus("stale", "Refreshing the live feeds…");
+
+        var jobs = {
+          news: loadNews().then(function (a) { state.articles = a; state.articlesLive = true; return true; }).catch(function () { return false; }),
+          table: loadTable().then(function (t) { state.standings = t; state.standingsLive = true; return true; }).catch(function () { return false; }),
+          schedules: loadSchedules().then(function (all) {
+            var now = Date.now();
+            var past = all.filter(function (m) { return m.completed; }).sort(function (a, b) { return new Date(b.startsAt) - new Date(a.startsAt); });
+            var future = all.filter(function (m) { return !m.completed && new Date(m.startsAt).getTime() > now - 2 * 3600000; })
+              .sort(function (a, b) { return new Date(a.startsAt) - new Date(b.startsAt); });
+            state.results = past;
+            state._espnFixtures = future;
+            state.matchesLive = true;
+            var plRow = (state.standings || FALLBACK.STANDINGS).filter(function (r) { return /grimsby/i.test(r.team); })[0] || null;
+            state.compStats = computeCompStats(all, plRow);
+            state.seasonLive = true;
+            return true;
+          }).catch(function () { return false; }),
+          next: loadNextMatchTSDB().then(function (m) { state._tsdbNext = m; return true; }).catch(function () { return false; }),
+          squad: loadFirstTeam().then(function (p) { state.firstTeam = p; state.firstTeamLive = true; return true; }).catch(function () { return false; })
+        };
+
+        return Promise.all([jobs.news, jobs.table, jobs.schedules, jobs.next, jobs.squad]).then(function (ok) {
+          var anyLive = ok.some(Boolean);
+          // Merge fixtures: TheSportsDB next match first, then any ESPN future fixtures, then saved fixtures still to come.
+          var merged = [], seen = {};
+          function addFixture(m) {
+            if (!m) return;
+            var key = (m.home + "|" + m.away + "|" + String(m.startsAt).slice(0, 10)).toLowerCase();
+            if (seen[key]) return;
+            seen[key] = 1; merged.push(m);
+          }
+          addFixture(state._tsdbNext);
+          (state._espnFixtures || []).forEach(addFixture);
+          if (!merged.length) {
+            var now = Date.now();
+            FALLBACK.FIXTURES.forEach(function (f) {
+              addFixture({ home: f.home, away: f.away, competition: f.competition, compShort: f.competition, startsAt: f.startsAt });
+            });
+            if (state._tsdbNext == null && !state.matchesLive) addFixture({ home: "Chesterfield", away: "Grimsby Town", competition: "League Two", compShort: "League Two", startsAt: FALLBACK.NEXT_MATCH_ISO, venue: "SMH Group Stadium" });
+          }
+          merged.sort(function (a, b) { return new Date(a.startsAt) - new Date(b.startsAt); });
+          var upcoming = merged.filter(function (m) { return new Date(m.startsAt).getTime() > Date.now() - 2.5 * 3600000; });
+          state.fixtures = upcoming;
+          state.nextMatch = upcoming[0] || merged[merged.length - 1] || state.nextMatch;
+          if (state.nextMatch && !state.nextMatch.venue) state.nextMatch.venue = /grimsby/i.test(state.nextMatch.home) ? "Blundell Park" : "";
+
+          applyFallbacks();
+          if (anyLive) state.lastOk = new Date();
+
+          renderHero(); renderBand(); renderTicker(); renderSeason(); renderTable(); renderNews(); renderInsiders(); renderSquads();
+          if (anyLive) setStatus("live", "Live");
+          else setStatus("error", "Live feeds unreachable — showing the saved copy from 12 Dec 2026");
+
+          // Live score check for the hero match (only near kick-off).
+          state.liveScore = null;
+          if (state.nextMatch) {
+            var until = new Date(state.nextMatch.startsAt).getTime();
+            if (Date.now() > until - 3600000 && Date.now() < until + 3 * 3600000) {
+              loadLiveScore(state.nextMatch).then(function (s) {
+                if (s) { state.liveScore = s; tickCountdown(); }
+              });
+            }
+          }
+          state.loading = false;
+          btn.classList.remove("loading");
+        });
+      }
+
+      function scheduleAutoRefresh() {
+        if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
+        var secs = parseInt($("autoRefreshSel").value, 10);
+        if (secs > 0) {
+          state.autoTimer = setInterval(function () {
+            if (!document.hidden) refresh(false);
+          }, secs * 1000);
+        }
+      }
+
+      /* ---------------- wire up ---------------- */
+      $("refreshBtn").addEventListener("click", function () { refresh(true); scheduleAutoRefresh(); });
+      $("autoRefreshSel").addEventListener("change", scheduleAutoRefresh);
+      $("clubOnlyBtn").addEventListener("click", function () {
+        state.clubOnly = !state.clubOnly;
+        this.setAttribute("aria-pressed", state.clubOnly ? "true" : "false");
+        this.classList.toggle("active", state.clubOnly);
+        renderNews();
+      });
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && state.lastOk && Date.now() - state.lastOk.getTime() > 5 * 60000) refresh(false);
+      });
+
+      $("tickerBtn").addEventListener("click", function () {
+        var t = $("ticker");
+        var paused = t.classList.toggle("paused");
+        this.setAttribute("aria-pressed", paused ? "true" : "false");
+        this.setAttribute("aria-label", paused ? "Play the build-up ticker" : "Pause the build-up ticker");
+        $("tickerBtnIcon").innerHTML = paused
+          ? '<path d="M7 4.5v15l13-7.5z"/>'
+          : '<rect x="5" y="4" width="4.5" height="16" rx="1"/><rect x="14.5" y="4" width="4.5" height="16" rx="1"/>';
+      });
+
+      renderTabs();
+      applyFallbacks();
+      renderHero(); renderBand(); renderTicker(); renderSeason(); renderTable(); renderNews(); renderInsiders(); renderSquads();
+      setStatus("stale", "Connecting to the live feeds…");
+      setInterval(tickCountdown, 1000);
+      refresh(false);
+      scheduleAutoRefresh();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 97267374712e21c8af06a11bbf81b66f
+    steps:
+      - name: Check for Cloudflare token
+        if: env.CF_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN secret is not set, so nothing was deployed."
+      - name: Tidy token (accepts a bare token or Cloudflare's pasted curl test command)
+        if: env.CF_TOKEN != ''
+        run: |
+          t=$(printf '%s' "$CF_TOKEN" | sed 's/^[[:space:]]*[Bb]earer[[:space:]]*//' | tr -d '[:space:]"')
+          c=$(printf '%s' "$CF_TOKEN" | tr '\n' ' ' | grep -oE '[Bb]earer[[:space:]]+[A-Za-z0-9_.-]+' | head -1 | sed -E 's/^[Bb]earer[[:space:]]+//')
+          [ -n "$c" ] && t=$c
+          echo "::add-mask::$t"
+          echo "CFT=$t" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        if: env.CF_TOKEN != ''
+      - name: Create the Pages project the first time (skipped if it already exists)
+        if: env.CF_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ env.CFT }}
+        run: npx --yes wrangler@3 pages project create grimsbytown --production-branch=main || echo "Project already exists - carrying on."
+      - name: Stage site files
+        if: env.CF_TOKEN != ''
+        run: mkdir dist && cp index.html dist/
+      - name: Deploy
+        if: env.CF_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ env.CFT }}
+          accountId: ${{ env.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=grimsbytown --branch=main --commit-dirty=true
